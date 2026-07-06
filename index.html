@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TruthLens is a professional factual claims audit system. Scan articles, verify claims against trusted databases, analyze tone and bias, and generate detailed verification reports.">
+    <title>TruthLens — Professional Factual Claims Audit System</title>
+    
+    <!-- Google Fonts: Outfit (Headers) & Inter (UI Elements) & Fira Code (Data) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TruthLens</h1>
+                    <p class="tagline">FACTUAL CLAIMS AUDIT SYSTEM</p>
+                </div>
+            </div>
+            
+            <div class="header-badges">
+                <div class="badge status-badge">
+                    <span class="status-indicator-dot"></span>
+                    <span>Authoritative Sources Connected</span>
+                </div>
+                <div class="badge version-badge">
+                    <span>v1.2.0</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Layout Grid -->
+        <main class="app-body">
+            
+            <!-- Left Panel: Input & Control Panel -->
+            <section class="control-panel">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <h2><i data-lucide="file-text"></i> Audit Input</h2>
+                        <p class="card-subtitle">Submit text or upload documents for validation</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Input Tabs -->
+                        <div class="input-tabs">
+                            <button class="tab-btn active" id="tab-text-btn"><i data-lucide="align-left"></i> Text Editor</button>
+                            <button class="tab-btn" id="tab-upload-btn"><i data-lucide="file-up"></i> File Upload</button>
+                        </div>
+                        
+                        <!-- Text Input Form -->
+                        <div class="tab-content" id="tab-text-content">
+                            <textarea id="text-input" placeholder="Paste claim statements, news articles, transcript segments, or statements here..." rows="8"></textarea>
+                            <div class="textarea-footer">
+                                <span id="char-counter">0 / 5000 characters</span>
+                                <button class="clear-btn" id="clear-input-btn"><i data-lucide="x-circle"></i> Clear</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Drag and Drop Upload -->
+                        <div class="tab-content hidden" id="tab-upload-content">
+                            <div class="drag-drop-zone" id="drop-zone">
+                                <input type="file" id="file-selector" accept=".txt,.pdf,.docx,.png,.jpg,.jpeg" class="hidden-input">
+                                <div class="upload-icon-container">
+                                    <i data-lucide="cloud-upload"></i>
+                                </div>
+                                <h3>Upload Document or Image</h3>
+                                <p>Supports TXT, PDF, DOCX or image OCR files</p>
+                                <button class="select-file-btn" type="button">Browse Files</button>
+                                <div class="uploaded-file-info hidden" id="uploaded-file-info">
+                                    <i data-lucide="check-square"></i>
+                                    <span id="uploaded-file-name">filename.txt</span>
+                                    <button class="remove-file-btn" id="remove-file-btn" type="button">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Preset Scenarios -->
+                        <div class="presets-section">
+                            <h3><i data-lucide="book-open"></i> Reference Scenarios</h3>
+                            <p class="presets-sub">Load pre-indexed examples representing major topics</p>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" data-preset="climate">
+                                    <div class="preset-icon"><i data-lucide="globe"></i></div>
+                                    <div class="preset-meta">
+                                        <span class="preset-title">Climate Cycle Report</span>
+                                        <span class="preset-desc">Scientific vs solar warming assertions</span>
+                                    </div>
+                                </button>
+                                <button class="preset-btn" data-preset="medical">
+                                    <div class="preset-icon"><i data-lucide="activity"></i></div>
+                                    <div class="preset-meta">
+                                        <span class="preset-title">Botanical Miracle Cure</span>
+                                        <span class="preset-desc">Unverified health cure assertions</span>
+                                    </div>
+                                </button>
+                                <button class="preset-btn" data-preset="political">
+                                    <div class="preset-icon"><i data-lucide="trending-up"></i></div>
+                                    <div class="preset-meta">
+                                        <span class="preset-title">Economic Performance Speech</span>
+                                        <span class="preset-desc">Labor statistics & inflation data</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- CTA -->
+                        <button class="primary-btn run-analysis-btn" id="run-analysis-btn">
+                            <span class="btn-content">
+                                <i data-lucide="search" class="btn-icon"></i>
+                                <span>RUN VERIFICATION AUDIT</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Right Panel: Main Workspace -->
+            <section class="main-workspace">
+                
+                <!-- STATE 1: Idle / Hero View -->
+                <div class="card glass-card workspace-state" id="state-idle">
+                    <div class="hero-bg-grid"></div>
+                    <div class="hero-content">
+                        <div class="system-icon-wrapper">
+                            <div class="circle-ring"></div>
+                            <i data-lucide="clipboard-check" class="hero-main-icon"></i>
+                        </div>
+                        <h2>Verification Workspace Ready</h2>
+                        <p class="hero-subtitle">Input your source materials or select a reference scenario to initiate the factual validation pipeline.</p>
+                        
+                        <div class="workflow-steps-horizontal">
+                            <div class="h-step">
+                                <div class="step-num">1</div>
+                                <span class="step-name">Extraction</span>
+                            </div>
+                            <div class="h-connector"></div>
+                            <div class="h-step">
+                                <div class="step-num">2</div>
+                                <span class="step-name">Categorization</span>
+                            </div>
+                            <div class="h-connector"></div>
+                            <div class="h-step">
+                                <div class="step-num">3</div>
+                                <span class="step-name">Cross-Reference</span>
+                            </div>
+                            <div class="h-connector"></div>
+                            <div class="h-step">
+                                <div class="step-num">4</div>
+                                <span class="step-name">Alignment</span>
+                            </div>
+                            <div class="h-connector"></div>
+                            <div class="h-step">
+                                <div class="step-num">5</div>
+                                <span class="step-name">Scoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- STATE 2: Verification Pipeline Active View -->
+                <div class="card glass-card workspace-state hidden" id="state-replay">
+                    <div class="replay-header">
+                        <div class="replay-title">
+                            <div class="running-indicator">
+                                <span class="indicator-dot-blue"></span>
+                                <span class="status-text-blue">AUDIT PIPELINE ACTIVE</span>
+                            </div>
+                            <h3>Processing Verification Workflow...</h3>
+                        </div>
+                        <button class="skip-btn" id="skip-replay-btn">Skip Animation <i data-lucide="arrow-right"></i></button>
+                    </div>
+                    
+                    <!-- Progress Stepper Tracker -->
+                    <div class="replay-stepper">
+                        <div class="stepper-track">
+                            <div class="stepper-progress" id="replay-progress-line"></div>
+                        </div>
+                        <div class="step-node active" data-step="1">
+                            <span class="node-circle"><i data-lucide="list-collapse"></i></span>
+                            <span class="node-label">Extraction</span>
+                        </div>
+                        <div class="step-node" data-step="2">
+                            <span class="node-circle"><i data-lucide="folder-git2"></i></span>
+                            <span class="node-label">Category</span>
+                        </div>
+                        <div class="step-node" data-step="3">
+                            <span class="node-circle"><i data-lucide="database"></i></span>
+                            <span class="node-label">Cross-Ref</span>
+                        </div>
+                        <div class="step-node" data-step="4">
+                            <span class="node-circle"><i data-lucide="git-merge"></i></span>
+                            <span class="node-label">Alignment</span>
+                        </div>
+                        <div class="step-node" data-step="5">
+                            <span class="node-circle"><i data-lucide="scale"></i></span>
+                            <span class="node-label">Tone & Bias</span>
+                        </div>
+                        <div class="step-node" data-step="6">
+                            <span class="node-circle"><i data-lucide="award"></i></span>
+                            <span class="node-label">Source Audit</span>
+                        </div>
+                        <div class="step-node" data-step="7">
+                            <span class="node-circle"><i data-lucide="percent"></i></span>
+                            <span class="node-label">Scoring</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Step Screen Workspace -->
+                    <div class="replay-canvas">
+                        <!-- Step 1 Content: Claims Extraction -->
+                        <div class="step-canvas-content active" id="canvas-step-1">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Claim Extraction</h4>
+                                    <p>Parsing text elements to isolate factual assertions from opinions.</p>
+                                </div>
+                                <div class="scanning-loader">Extracting claims...</div>
+                            </div>
+                            <div class="split-canvas">
+                                <div class="text-scanner-box">
+                                    <div class="scanner-text" id="extraction-source-text"></div>
+                                </div>
+                                <div class="extracted-claims-box">
+                                    <h5>Claims Isolated</h5>
+                                    <div class="claims-list" id="extracted-claims-queue"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 Content: Classification -->
+                        <div class="step-canvas-content" id="canvas-step-2">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Claim Category Mapping</h4>
+                                    <p>Distributing factual statements into relevant domain classifications.</p>
+                                </div>
+                                <div class="scanning-loader">Mapping domains...</div>
+                            </div>
+                            <div class="category-grid" id="category-cards-container">
+                                <!-- Categories dynamically loaded -->
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 Content: Grounded Search -->
+                        <div class="step-canvas-content" id="canvas-step-3">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Source Database Cross-Referencing</h4>
+                                    <p>Querying public institutional archives, regulatory indexes, and news agencies.</p>
+                                </div>
+                                <div class="scanning-loader">Querying archives...</div>
+                            </div>
+                            <div class="grounding-split">
+                                <div class="search-log-panel">
+                                    <h5>Connection Logs</h5>
+                                    <div class="search-logs" id="search-logs-list"></div>
+                                </div>
+                                <div class="trusted-domains-panel">
+                                    <h5>Ground Truth Indexes</h5>
+                                    <div class="domains-grid">
+                                        <div class="domain-node" data-domain="gov"><i data-lucide="landmark"></i><span>Government (.gov)</span></div>
+                                        <div class="domain-node" data-domain="edu"><i data-lucide="graduation-cap"></i><span>Academic (.edu)</span></div>
+                                        <div class="domain-node" data-domain="news"><i data-lucide="newspaper"></i><span>Reuters / AP</span></div>
+                                        <div class="domain-node" data-domain="org"><i data-lucide="globe"></i><span>Official Org (UN/WHO)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4 Content: Compare Evidence -->
+                        <div class="step-canvas-content" id="canvas-step-4">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Evidence Alignment & Validation</h4>
+                                    <p>Correlating claims directly against retrieved archival context segments.</p>
+                                </div>
+                                <div class="scanning-loader">Comparing alignment...</div>
+                            </div>
+                            <div class="comparison-panel" id="comparison-view-container">
+                                <!-- Dynamic Comparison Rows -->
+                            </div>
+                        </div>
+                        
+                        <!-- Step 5 Content: Detect Bias -->
+                        <div class="step-canvas-content" id="canvas-step-5">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Language Tone & Bias Assessment</h4>
+                                    <p>Scanning text syntax for emotional triggers, fear appeals, or cherry-picked facts.</p>
+                                </div>
+                                <div class="scanning-loader">Auditing syntax...</div>
+                            </div>
+                            <div class="bias-audit-split">
+                                <div class="original-highlighted-box">
+                                    <h5>Highlighted Source Text</h5>
+                                    <div class="highlighted-text" id="bias-highlighted-text"></div>
+                                </div>
+                                <div class="bias-breakdown-box">
+                                    <h5>Rhetorical Flags Identified</h5>
+                                    <div class="bias-audit-list" id="bias-audit-indicators">
+                                        <!-- Loaded by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 6 Content: Source Evaluation -->
+                        <div class="step-canvas-content" id="canvas-step-6">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Source Reliability Auditing</h4>
+                                    <p>Assessing indexing databases on credibility tiers and peer-review standards.</p>
+                                </div>
+                                <div class="scanning-loader">Auditing authorities...</div>
+                            </div>
+                            <div class="source-ratings-panel" id="source-ratings-view">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Step 7 Content: Mathematical Scoring -->
+                        <div class="step-canvas-content" id="canvas-step-7">
+                            <div class="canvas-header-grid">
+                                <div>
+                                    <h4>Weighted Score Compilation</h4>
+                                    <p>Aggregating evidence metrics according to the formal weighting framework.</p>
+                                </div>
+                                <div class="scanning-loader">Compiling score...</div>
+                            </div>
+                            <div class="credibility-calculator-panel">
+                                <div class="math-columns">
+                                    <div class="math-inputs" id="math-weights-list">
+                                        <!-- Animated scores -->
+                                    </div>
+                                    <div class="math-operator"><i data-lucide="arrow-right"></i></div>
+                                    <div class="math-result">
+                                        <h5>Overall Score</h5>
+                                        <div class="huge-score-text" id="calc-final-score">0%</div>
+                                        <div class="final-verdict-tag" id="calc-final-verdict">Computing...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- STATE 3: Interactive Dashboard Report View -->
+                <div class="card glass-card workspace-state hidden" id="state-report">
+                    <!-- Dashboard Tabs -->
+                    <div class="report-header">
+                        <div class="report-main-title">
+                            <h3>Factual Audit Report</h3>
+                            <p class="analyzed-date" id="report-timestamp">Analyzed on June 30, 2026</p>
+                        </div>
+                        <div class="report-tabs">
+                            <button class="report-tab-btn active" data-tab="summary"><i data-lucide="bar-chart-3"></i> Executive Overview</button>
+                            <button class="report-tab-btn" data-tab="claims"><i data-lucide="list-checks"></i> Claims Explorer</button>
+                            <button class="report-tab-btn" data-tab="json"><i data-lucide="file-json"></i> Audit Logs (JSON)</button>
+                        </div>
+                    </div>
+                    
+                    <div class="report-tab-content active" id="report-tab-summary">
+                        <!-- Dashboard Cards Grid -->
+                        <div class="dashboard-grid">
+                            
+                            <!-- Global Score Gauge -->
+                            <div class="grid-card credibility-gauge-card">
+                                <h4>Credibility Score</h4>
+                                <div class="gauge-center-wrapper">
+                                    <div class="gauge-svg-container">
+                                        <svg viewBox="0 0 100 100" class="gauge-svg">
+                                            <circle cx="50" cy="50" r="40" class="gauge-bg-circle"></circle>
+                                            <circle cx="50" cy="50" r="40" class="gauge-value-circle" id="report-gauge-value"></circle>
+                                        </svg>
+                                        <div class="gauge-text-overlay">
+                                            <span class="gauge-score" id="report-score-text">0%</span>
+                                            <span class="gauge-confidence" id="report-confidence-text">Confidence: 0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="verdict-banner" id="report-verdict-banner">
+                                    <span id="report-verdict-title">UNAUDITED</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Executive Text Summary -->
+                            <div class="grid-card summary-text-card">
+                                <h4>Audit Summary</h4>
+                                <p class="executive-summary-p" id="report-summary-text">...</p>
+                                
+                                <div class="verdict-bullets">
+                                    <div class="bullet-row">
+                                        <div class="bullet-icon blue"><i data-lucide="info"></i></div>
+                                        <div>
+                                            <h5>Recommendation</h5>
+                                            <p id="report-recommendation-text">...</p>
+                                        </div>
+                                    </div>
+                                    <div class="bullet-row">
+                                        <div class="bullet-icon yellow"><i data-lucide="alert-circle"></i></div>
+                                        <div>
+                                            <h5>Audit Scope & Limitations</h5>
+                                            <p id="report-limitations-text">...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Metrics Breakdown -->
+                            <div class="grid-card metrics-card">
+                                <h4>Audit Metrics</h4>
+                                <div class="metrics-list">
+                                    <div class="metric-row">
+                                        <span>Verified Claims</span>
+                                        <span class="metric-val text-green" id="report-metric-verified">0</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span>Contradicted Claims</span>
+                                        <span class="metric-val text-red" id="report-metric-false">0</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span>Unsupported Claims</span>
+                                        <span class="metric-val text-yellow" id="report-metric-unsupported">0</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span>Average Source Quality</span>
+                                        <span class="metric-val" id="report-metric-sources">0/5</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span>Evidence Alignment</span>
+                                        <span class="metric-val" id="report-metric-strength">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Bias Profile Card -->
+                            <div class="grid-card bias-profile-card">
+                                <h4>Tone & Bias Profile</h4>
+                                <div class="bias-bars" id="report-bias-bars">
+                                    <!-- Dynamic bars -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Claims Explorer Tab -->
+                    <div class="report-tab-content hidden" id="report-tab-claims">
+                        <div class="claims-explorer-container">
+                            <div class="claims-filter-toolbar">
+                                <span class="filter-lbl"><i data-lucide="sliders-horizontal"></i> Filter Claims:</span>
+                                <div class="filter-chips" id="claims-filter-chips">
+                                    <button class="chip active" data-filter="all">All (<span id="chip-cnt-all">0</span>)</button>
+                                    <button class="chip" data-filter="Verified">Verified (<span id="chip-cnt-verified">0</span>)</button>
+                                    <button class="chip" data-filter="Contradicted">Contradicted (<span id="chip-cnt-contradicted">0</span>)</button>
+                                    <button class="chip" data-filter="Partially Supported">Partially Supported (<span id="chip-cnt-partial">0</span>)</button>
+                                    <button class="chip" data-filter="Insufficient Evidence">Insufficient Evidence (<span id="chip-cnt-insufficient">0</span>)</button>
+                                </div>
+                            </div>
+                            <div class="claims-accordion-grid" id="claims-accordion-grid">
+                                <!-- Claims dynamic accordion cards -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Raw JSON Tab -->
+                    <div class="report-tab-content hidden" id="report-tab-json">
+                        <div class="json-viewer-container">
+                            <div class="json-header">
+                                <span><i data-lucide="terminal"></i> Factual Verification Report JSON Schema</span>
+                                <button class="copy-json-btn" id="copy-json-btn">
+                                    <i data-lucide="copy"></i> <span>Copy JSON</span>
+                                </button>
+                            </div>
+                            <pre class="json-pre"><code id="json-code-box">{}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Bar -->
+                    <div class="report-action-bar">
+                        <button class="secondary-btn" id="restart-analysis-btn"><i data-lucide="rotate-ccw"></i> New Audit</button>
+                    </div>
+                </div>
+                
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>TruthLens is an evidence-grounded factual validation framework. Claims are verified against official datasets.</p>
+            <div class="footer-links">
+                <a href="#"><i data-lucide="git-fork"></i> Project Index</a>
+                <a href="#"><i data-lucide="notebook"></i> Documentation</a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- App Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
